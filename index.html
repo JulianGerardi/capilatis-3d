@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Capilatis Biblioteca 3D</title>
+<meta name="claude:search" content="Biblioteca de productos Capilatis en 3D. Un catálogo clasificado por línea y por tipo de producto, con las líneas Brillo Extremo y Natural Oil: shampoo, acondicionador, tratamiento, spray y óleo. Cada ficha permite girar el producto en 360°, ampliarlo con los dedos, ver el modelo 3D y descargar el GLB para Shopify y las fotos en alta. Fondo blanco, tarjetas gris claro y botones negros redondeados.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Productos Capilatis en 3D: girá cada envase, acercate a la etiqueta y descargá el modelo para Shopify.">
+<meta property="og:title" content="Capilatis Biblioteca 3D"><meta property="og:description" content="Productos Capilatis en 3D, por línea, con modelos y fotos para descargar."><meta property="og:type" content="website"><meta property="og:url" content="https://juliangerardi.github.io/capilatis-3d/"><meta property="og:image" content="https://juliangerardi.github.io/capilatis-3d/fotos/linea-natural-oil.jpg">
+<link rel="icon" type="image/png" href="fotos/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#072835;--negro:#111315;--gris:#5f6b70;--placa:#f7f7f5;--linea:#e0e4e6;--r:10px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:88px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 "DM Sans",Avenir,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2{font-weight:400;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,48px)}h2{font-size:clamp(26px,3vw,32px)}
+h3{font-size:16px;font-weight:500;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}
+.w{max-width:1340px;margin:0 auto;padding:0 20px}
+section.w,.bloque{padding-top:64px}
+.gris{color:var(--gris)}
+button,.bt{font:600 15px/1.2 "DM Sans",Avenir,sans-serif;color:var(--ink);min-height:44px;padding:10px 20px;border:1px solid var(--linea);border-radius:99px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active,.bt:active{background:#ededed}
+.n{background:var(--negro);border-color:var(--negro);color:#fff}.n:active{background:#33383c}
+.b{background:#fff;border-color:#fff;color:var(--negro)}
+[aria-pressed=true]{border-color:var(--negro)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #0b61cd;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){button:hover,.bt:hover{border-color:var(--negro)}.n:hover{background:#33383c}nav a:hover,#lineas a:hover,footer a:hover,.miga a:hover{text-decoration:underline;text-underline-offset:4px}}
+#barra{background:var(--negro);color:#fff;text-align:center;font-size:14px;padding:10px 16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linea)}
+header .w{display:flex;align-items:center;gap:32px;height:72px}
+header img{width:150px}header nav{display:flex;align-items:center;gap:24px;font-weight:600;font-size:15px;flex:1}
+header nav a{padding:10px 0}
+#abre{border:0;padding:10px 0;background:none;font-weight:600}#abre svg{transition:rotate .16s ease-out}#abre[aria-expanded=true] svg{rotate:180deg}
+#lineas{position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--linea);box-shadow:0 18px 30px -18px #0003;max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
+#lineas .w{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 32px;height:auto;padding-block:28px 32px;align-items:start}
+#lineas .ln{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:500;letter-spacing:-.02em;line-height:1.25;padding:4px 0}
+#lineas .ln i{flex:none;width:44px;height:44px;border-radius:99px;background:var(--c)}
+#lineas small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--gris)}
+#lineas ul{margin:8px 0 0 56px}#lineas li a{display:block;padding:9px 0;font-size:15px}
+#lineas [aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+#filtros button span{font-weight:400;color:var(--gris)}#filtros [aria-pressed=true]{background:var(--negro);color:#fff}#filtros [aria-pressed=true] span{color:#cfd3d5}
+.grupo{margin-top:32px}.grupo .top{margin-bottom:16px}.grupo h3{font-size:22px;font-weight:400}
+.grupo .top a{font-weight:600;font-size:15px;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+#hero{padding-top:20px}
+#hero>div{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-radius:var(--r);overflow:hidden;color:#fff}
+#hero img{height:100%;object-fit:cover;aspect-ratio:5/3;background:#fbfbfa}
+#hero article{background:var(--negro);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px}
+.eti{background:#fff;color:var(--negro);font-size:14px;font-weight:500;border-radius:99px;padding:2px 12px}
+#hero p{color:#cfd3d5;max-width:44ch}
+#hero ul{display:grid;gap:6px}#hero li{display:flex;gap:10px;align-items:center}#hero .acts{display:flex;flex-wrap:wrap;gap:8px}#hero .o{background:none;color:#fff;border-color:#5a6165}#hero .o:active{background:#33383c}
+svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}
+.grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--placa);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.card>a{display:block}
+.card img{aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+.card .t{padding:4px 18px 0}.card .p{padding:14px 18px 18px;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.card .p>*{flex:1 1 auto;padding-inline:14px;font-size:14px}
+.escena{position:relative;border-radius:var(--r);overflow:hidden;display:block;color:#fff}
+.escena img{aspect-ratio:4/5;object-fit:cover}
+.escena span{position:absolute;inset:auto 0 0;padding:48px 18px 16px;font-weight:500;background:linear-gradient(#0000,#111315cc)}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pasos li{background:var(--placa);border-radius:var(--r);padding:24px}
+.pasos b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+.nota{max-width:70ch;margin:20px 0}
+footer{background:var(--negro);color:#fff;margin-top:80px;padding:40px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{width:150px;filter:invert(1)}footer a{display:inline-block;padding:10px 0}
+/* ficha */
+.miga{padding:16px 0;font-size:14px;color:var(--gris)}.miga a{display:inline-block;padding:8px 0}
+#ficha{display:grid;grid-template-columns:76px minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+#tiras{display:grid;gap:8px}
+#tiras button{padding:0;border-radius:6px;overflow:hidden;background:var(--placa);width:76px;height:76px;min-height:0}
+#tiras img{height:100%;object-fit:cover;mix-blend-mode:multiply}
+#panel{position:relative;aspect-ratio:1;max-height:calc(100svh - 110px);width:100%;background:#fbfbfa;border-radius:var(--r);overflow:hidden}
+#panel::after{content:"";position:absolute;inset:0;background:var(--placa);mix-blend-mode:multiply;pointer-events:none}#foto,#estado,#mandos{z-index:1}
+#visor,#caja3d{position:absolute;inset:40px 0 68px}#visor{overflow:hidden;cursor:grab;touch-action:pan-y;outline-offset:-4px;user-select:none;-webkit-user-select:none}
+#visor:active{cursor:grabbing}
+canvas,model-viewer,#foto{position:absolute;inset:0;width:100%;height:100%;display:block}
+#foto{object-fit:cover}
+model-viewer{background:#fbfbfa;--poster-color:transparent;--progress-bar-color:var(--negro)}
+#estado{position:absolute;inset:14px 0 auto;text-align:center;font-size:14px;pointer-events:none;color:var(--gris)}
+#mandos{position:absolute;inset:auto 0 14px;display:flex;justify-content:center;gap:8px;pointer-events:none}#mandos button{pointer-events:auto}
+#mandos [aria-pressed=true]{background:var(--negro);color:#fff}
+#datos{padding-left:clamp(12px,3vw,44px)}
+#datos h1{font-size:clamp(32px,3.4vw,40px)}
+#datos .sub{margin:6px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}.chips li{display:flex;align-items:center;gap:6px;border:1px solid var(--linea);border-radius:99px;padding:5px 14px 5px 10px;font-size:14px;font-weight:500}
+.acc{display:grid;gap:8px}.acc>*{width:100%;min-height:50px}
+details{border-bottom:1px solid var(--linea)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:19px;letter-spacing:-.02em;padding:16px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1;font-weight:400}details[open] summary::after{content:"–"}
+details>div{padding-bottom:18px}dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px}dt{color:var(--gris)}dd{margin:0}
+#galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 8px}
+#galeria img{aspect-ratio:1;object-fit:cover;border-radius:var(--r);background:var(--placa)}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px}
+#toast{position:fixed;z-index:9;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100% - 32px);background:var(--negro);color:#fff;border-radius:var(--r);padding:12px 20px;box-shadow:0 6px 24px #0003}#toast:empty{display:none}
+@media(max-width:1000px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}.tres{grid-template-columns:repeat(3,minmax(0,1fr))}#ficha{grid-template-columns:minmax(0,1fr)}#panel{order:-1;max-height:none;aspect-ratio:5/6;max-height:80svh}#tiras{display:flex;overflow-x:auto;padding:3px}#tiras button{flex:none}#datos{padding:12px 0 0}}
+@media(max-width:760px){.w{padding-inline:16px}section.w,.bloque{padding-top:48px}
+header .w{flex-wrap:wrap;height:auto;gap:0 12px;padding-block:10px 0;justify-content:space-between}header img{width:128px}header nav{order:3;flex:1 0 100%;gap:24px;font-size:15px;justify-content:space-between}header nav a{white-space:nowrap}#lineas{max-height:calc(100dvh - 116px)}#lineas .w{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:18px 24px}#lineas li a{padding:11px 0}#filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}#filtros button{flex:none}header button{min-height:44px;padding:8px 16px;font-size:14px}
+html{scroll-padding-top:124px}#hero{padding-top:12px}#hero>div{grid-template-columns:minmax(0,1fr)}.pasos{grid-template-columns:minmax(0,1fr)}
+.escena{color:var(--ink);border-radius:0}.escena img{border-radius:var(--r)}.escena span{position:static;display:block;background:none;padding:8px 2px}#escenas{gap:16px 8px}.card .t{padding-inline:12px}.card .p{padding:12px}.card .p>*{flex-basis:100%}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div id="barra">Modelos 3D y fotos en alta, listos para la tienda</div>
+<header><div class="w"><a href="#inicio" aria-label="Capilatis, inicio"><img src="fotos/logo.png" width="460" height="112" alt="Capilatis"></a><nav aria-label="Principal"><button id="abre" aria-expanded="false" aria-controls="lineas">Líneas<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><a href="#productos">Productos</a><a href="#shopify">Subir a Shopify</a></nav><button class="n" data-todo>Descargar todo</button></div><div id="lineas" hidden><div class="w"></div></div></header>
+
+<main id="inicio-vista">
+<section class="w" id="hero"><div><img id="hfoto" src="fotos/linea.jpg" width="2400" height="1440" alt="">
+<article><span class="eti" id="heti"></span><h1 id="htit"></h1><p id="htxt"></p><ul id="hlis"></ul><div class="acts" id="hact"></div></article></div></section>
+<section class="w" id="productos"><div class="top"><h2>Productos</h2><p class="gris" id="cuenta" role="status"></p></div><div id="filtros" role="group" aria-label="Filtrar por tipo de producto"></div><div id="cat"></div></section>
+<section class="w"><div class="top"><h2>Fotos de ambiente</h2></div><div class="grilla" id="escenas"></div></section>
+<section class="w" id="shopify"><div class="top"><h2>Cómo subirlos a Shopify</h2></div>
+<ol class="pasos"><li><b>1. Descargá y abrí el ZIP</b>Adentro está el archivo .glb: el modelo 3D con las etiquetas y las medidas reales.</li><li><b>2. Sumalo al producto</b>En Shopify entrá a Productos, elegí el producto y arrastrá el .glb a la parte de multimedia. Guardá.</li><li><b>3. Dejá una foto primera</b>La primera imagen es la que sale en las colecciones y el carrito. El 3D va después.</li></ol>
+<p class="nota gris">Shopify prepara solo la versión para iPhone. El tema de la tienda tiene que aceptar modelos 3D: lo hacen los de Online Store 2.0 y los de la familia Horizon.</p>
+<button class="n" data-todo>Descargar todos los modelos y las fotos</button></section>
+</main>
+
+<main id="ficha-vista" class="w" hidden>
+<p class="miga"><a href="#productos">Productos</a> / <a id="migaL"></a> / <span id="migaN"></span></p>
+<div id="ficha"><div id="tiras" role="group" aria-label="Vistas y fotos"></div>
+<div id="panel"><div id="visor" tabindex="0" role="slider" aria-label="Girar el producto" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><canvas id="c"></canvas></div><div id="caja3d" hidden></div><img id="foto" alt="" hidden><div id="estado" role="status"></div>
+<div id="mandos"><button id="amp" aria-pressed="false">Ampliar</button><button id="modo" aria-pressed="false">Modelo 3D</button></div></div>
+<div id="datos"><h1 id="nom"></h1><p class="sub gris" id="sub"></p><p id="desc"></p><ul class="chips" id="chips"></ul>
+<div class="acc"><button class="n" id="bajaglb">Descargar modelo 3D</button><a class="bt" id="tienda" target="_blank" rel="noopener">Ver en capilatis.com.ar</a></div>
+<div style="margin-top:16px"><details open><summary>Archivo 3D</summary><div><dl id="tec"></dl></div></details><details><summary>Subirlo a Shopify</summary><div>Abrí el ZIP. En Shopify entrá a Productos, elegí este producto y arrastrá el .glb a la parte de multimedia. Dejá una foto en primer lugar y guardá.</div></details></div></div></div>
+<div class="bloque"><div class="top"><h2>Fotos para descargar</h2></div><div id="galeria"></div></div>
+<div class="bloque"><div class="top"><h2>Completá la línea</h2></div><div class="grilla tres" id="otros"></div></div>
+</main>
+<footer><div class="w"><img src="fotos/logo.png" width="460" height="112" alt="Capilatis"><span>Biblioteca 3D de productos</span><a href="https://capilatis.com.ar" target="_blank" rel="noopener">capilatis.com.ar</a></div></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+// fw/fh: encuadre del producto en la foto; lx/ly: medio ancho y medio alto que ocupa
+// Para sumar una línea: agregala en LINEAS (id, nombre, color, foto). Para sumar un producto: agregalo en PROD con su línea (l) y su tipo (k), y sus archivos en glb/, fotos/ y la carpeta con su id. El menú y los filtros se arman solos.
+const T='https://capilatis.com.ar/products/',B={fh:1.06,fw:1.75,lx:.19,ly:.44,med:'7,8 × 4,3 × 20,6 cm'},POTE={fh:1.2,fw:1.38,lx:.33,ly:.35,med:'8,9 cm de diámetro × 8,1 cm'};
+const TIPOS=[['shampoo','Shampoo'],['acondicionador','Acondicionador'],['tratamiento','Tratamiento'],['final','Óleos y sprays']];
+const LINEAS=[
+ {id:'brillo-extremo',n:'Brillo Extremo',a:'capilatis-brillo-extremo-',foto:'linea',c:'linear-gradient(135deg,#d9dcdf 25%,#2b9fe0 75%)',x:'Activa el brillo y reduce el frizz, con semillas de lino.',alt:'Shampoo, acondicionador, spray con su estuche y tratamiento de la línea Brillo Extremo, uno al lado del otro'},
+ {id:'natural-oil',n:'Natural Oil',a:'capilatis-natural-oil-',foto:'linea-natural-oil',c:'linear-gradient(135deg,#ddba76 25%,#5a2318 75%)',x:'Nutrición instantánea con aceite de argán, coco y jojoba. El diseño nuevo de 2026.',alt:'Shampoo, acondicionador, óleo con su estuche y tratamiento de la línea Natural Oil, uno al lado del otro'}];
+const LINO=['Sin parabenos','Sin colorantes','Con semillas de lino'],OIL=['Con argán, coco y jojoba','Sin petrolatos','Sin parabenos','Sin colorantes'],LISO='El dorso va liso: falta sumar el arte de imprenta.',TRES=[['Frente',0],['Perfil',12],['Dorso',24]],DOS=[['tienda','Fondo blanco'],['acero','Sobre acero']],SOL=[['tienda','Fondo blanco'],['sol','Con sol']];
+const PROD=[
+ {id:'shampoo',l:'brillo-extremo',k:'shampoo',f:'shampoo',n:'Shampoo',t:'Shampoo Brillo Extremo',d:'Shampoo Brillo Extremo 420 ml',c:'420 ml',x:'El primer paso de la rutina. Restaura y sella las escamas de la fibra capilar para que la luz se refleje con más intensidad.',ch:LINO,u:'shampoo-restaurador-activador-de-brillo-linea-brillo-extremo',mb:'2,4 MB',v:TRES,hd:[0,12,24],...B,fotos:DOS},
+ {id:'acondicionador',l:'brillo-extremo',k:'acondicionador',f:'acondicionador',n:'Acondicionador',t:'Acondicionador Brillo Extremo',d:'Acondicionador Brillo Extremo 420 ml',c:'420 ml',x:'Desenreda y alinea cada hebra para que el pelo refleje mejor la luz. Suavidad inmediata.',ch:LINO,u:'acondicionador-restaurador-activador-de-brillo-linea-brillo-extremo',mb:'2,1 MB',v:TRES,hd:[0,12,24],...B,fotos:DOS},
+ {id:'pote',l:'brillo-extremo',k:'tratamiento',f:'pote',n:'Tratamiento',t:'Tratamiento Brillo Extremo',d:'Tratamiento capilar Brillo Extremo 300 g',c:'Pote de 300 g',x:'Nutrición profunda y sellado de cutícula. Reduce la porosidad y deja una textura sedosa.',ch:LINO,u:'tratamiento-restaurador-activador-de-brillo-linea-brillo-extremo',mb:'1,8 MB',v:[['Frente',0],['Modo de uso',18],['Beneficios',30]],hd:[0,18,30],...POTE,fotos:[...DOS,['tapa','Tapa']]},
+ {id:'spray',l:'brillo-extremo',k:'final',f:'spray',n:'Spray',t:'Spray Activador de Brillo',d:'Spray capilar Brillo Extremo 70 ml',c:'70 ml, con estuche',x:'El brillo líquido de la línea: 2x más brillo, menos frizz y tamaño para llevar en la cartera.',ch:['Sin alcohol','Sin parabenos','Sin colorantes'],u:'spray-restaurador-activador-de-brillo-linea-brillo-extremo',mb:'1,5 MB',med:'10,7 × 9,3 × 15 cm (frasco y estuche)',v:[['Frente',0],['Ventana',12],['Dorso',24],['Modo de uso',36]],hd:[0,12,24,36],fh:1.27,fw:1.65,lx:.30,ly:.36,fotos:DOS},
+ {id:'oil-shampoo',l:'natural-oil',k:'shampoo',f:'shampoo',n:'Shampoo',t:'Shampoo Natural Oil',d:'Shampoo Natural Oil 420 ml',c:'420 ml',x:'Limpia y nutre con aceite de argán, coco y jojoba. Sin sal.',ch:[OIL[0],'Sin sal',...OIL.slice(1)],u:'shampoo-con-argan-de-marruecos-linea-natural-oil',mb:'2,0 MB',v:TRES,hd:[0],...B,fotos:SOL,nota:LISO},
+ {id:'oil-acondicionador',l:'natural-oil',k:'acondicionador',f:'acondicionador',n:'Acondicionador',t:'Acondicionador Natural Oil',d:'Acondicionador Natural Oil 420 ml',c:'420 ml',x:'Nutrición instantánea con aceite de argán, coco y jojoba.',ch:OIL,u:'balsamo-con-argan-de-marruecos-linea-natural-oil',mb:'2,0 MB',v:TRES,hd:[0],...B,fotos:SOL,nota:LISO},
+ {id:'oil-tratamiento',l:'natural-oil',k:'tratamiento',f:'tratamiento',n:'Tratamiento',t:'Tratamiento Natural Oil',d:'Tratamiento capilar Natural Oil 300 g',c:'Pote de 300 g',x:'Tratamiento capilar de nutrición instantánea con aceite de argán, coco y jojoba.',ch:OIL,u:'tratamiento-natural-oil-con-argan-de-marruecos',mb:'1,7 MB',v:TRES,hd:[0],...POTE,fotos:[...SOL,['tapa','Tapa']],nota:LISO},
+ {id:'oil-oleo',l:'natural-oil',k:'final',f:'oleo',n:'Óleo capilar',t:'Óleo Capilar Natural Oil',d:'Óleo capilar Natural Oil 60 ml',c:'60 ml, con estuche',x:'Aceite de argán, coco y jojoba en frasco con válvula y estuche con ventana.',ch:[OIL[0],'Sin parabenos','Sin colorantes'],u:'oleo-capilar-con-argan-de-marruecos-linea-natural-oil',mb:'1,3 MB',med:'10,7 × 8,8 × 15 cm (frasco y estuche)',v:TRES,hd:[0],fh:1.12,fw:1.5,lx:.31,ly:.42,fotos:SOL,nota:'El dorso y los costados van lisos: falta sumar el arte de imprenta.'}];
+const linea=p=>LINEAS.find(l=>l.id===p.l);
+const $=i=>document.getElementById(i),N=48,ZMAX=4,visor=$('visor'),cv=$('c'),cx=cv.getContext('2d'),est=$('estado');
+for(const p of PROD){p.im=Array(N).fill(null);p.alta={};p.listos=0;p.nhd=0}
+let P=PROD[0],bz=$('amp'),foto='',vistas=[],pos=0,meta=null,vel=0,z=1,zm=1,ox=0,oy=0,ult='',tocado=false,tresD=false;
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,mod=(a,n)=>((a%n)+n)%n,num=f=>String(f).padStart(3,'0');
+const cercano=i=>{for(let d=0;d<N;d++)for(const s of[d,-d]){const k=mod(i+s,N);if(P.im[k])return P.im[k]}};
+const lado=()=>Math.min(visor.clientHeight*P.fh,visor.clientWidth*P.fw)*z;
+function dibujar(){
+ const r=devicePixelRatio||1,w=visor.clientWidth,h=visor.clientHeight;if(!w)return;
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+ cx.fillStyle='#fbfbfa';cx.fillRect(0,0,cv.width,cv.height);
+ const f=mod(Math.round(pos),N),g=z>1.2&&P.alta[f]?.ok?P.alta[f]:cercano(f);if(!g)return;
+ const t=lado()*r,x=(cv.width-t)/2+ox*r,y=(cv.height-t)/2+oy*r;
+ cx.imageSmoothingQuality='high';cx.drawImage(g,x,y,t,t);
+ const b=t*.10;for(const[x0,x1]of[[x,x+b],[x+t,x+t-b]]){const q=cx.createLinearGradient(x0,0,x1,0);q.addColorStop(0,'#fbfbfa');q.addColorStop(1,'#fbfbfa00');cx.fillStyle=q;cx.fillRect(Math.min(x0,x1)-1,0,b+2,cv.height)}
+ const v=36*r;for(const[y0,y1]of[[0,v],[cv.height,cv.height-v*1.6]]){const q=cx.createLinearGradient(0,y0,0,y1);q.addColorStop(0,'#fbfbfa');q.addColorStop(1,'#fbfbfa00');cx.fillStyle=q;cx.fillRect(0,Math.min(y0,y1),cv.width,Math.abs(y1-y0))}
+}
+function cuadro(){
+ if(meta!==null){const d=mod(meta-pos+N/2,N)-N/2;if(Math.abs(d)<.05||quieto){pos=meta;meta=null}else pos+=d*.12}
+ else if(vel){pos+=vel;vel*=.94;if(Math.abs(vel)<.01)vel=0}
+ z+=(zm-z)*(quieto?1:.18);if(Math.abs(zm-z)<.002)z=zm;
+ if(zm===1&&pts.size<2){ox*=.8;oy*=.8}
+ pos=mod(pos,N);const f=mod(Math.round(pos),N),k=[P.id,f,z,ox,oy,P.listos,P.nhd,visor.clientWidth,visor.clientHeight].join();
+ if(k!==ult){ult=k;dibujar();visor.setAttribute('aria-valuenow',Math.round(f*360/N));for(const b of vistas)b.setAttribute('aria-pressed',!foto&&!tresD&&+b.dataset.f===f)}
+ if(zm>1.2&&meta===null&&!vel&&P.hd.includes(f)&&!P.alta[f])pedirHD(P,f);
+ requestAnimationFrame(cuadro)}
+// fotos en alta de los ángulos de los botones: se piden recién al ampliar
+const pedirHD=async(p,f)=>{const g=p.alta[f]=new Image();g.src=`${p.id}/hd/f_${num(f)}.jpg`;try{await g.decode();g.ok=true;p.nhd++}catch{}};
+// un dedo gira (o desplaza si está ampliado); dos dedos amplían alrededor del punto que se pellizca
+const pts=new Map();let pellizco=false;
+const limitar=()=>{const t=lado(),lx=Math.max(0,t*P.lx-visor.clientWidth*.15),ly=Math.max(0,t*P.ly-visor.clientHeight*.3);ox=Math.max(-lx,Math.min(lx,ox));oy=Math.max(-ly,Math.min(ly,oy))};
+const marcar=()=>{bz.setAttribute('aria-pressed',zm>1);visor.style.touchAction=zm>1?'none':'pan-y'};
+const escalar=(k,px,py)=>{const c=visor.getBoundingClientRect(),mx=px-c.left-c.width/2,my=py-c.top-c.height/2,n=Math.max(.88,Math.min(ZMAX,z*k)),q=n/z;ox=mx-(mx-ox)*q;oy=my-(my-oy)*q;z=zm=n;limitar()};
+const soltarZoom=()=>{if(zm<1.08)zm=1;marcar()};
+const medir=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+visor.addEventListener('pointerdown',e=>{if(pts.size===2)return;pts.set(e.pointerId,[e.clientX,e.clientY]);visor.setPointerCapture(e.pointerId);vel=0;tocado=true;if(pts.size===2){pellizco=true;if(meta===null)for(const f of P.hd)if(Math.abs(mod(f-pos+N/2,N)-N/2)<=2)meta=f}decir()});
+visor.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+ if(pts.size===2){const a=medir();pts.set(e.pointerId,[e.clientX,e.clientY]);const b=medir();ox+=b.x-a.x;oy+=b.y-a.y;escalar(b.d/a.d,b.x,b.y);return}
+ pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(zm>1){ox+=dx;oy+=dy;limitar()}
+ else if(!pellizco){const v=-dx*N/Math.max(360,visor.clientWidth*.8);meta=null;pos+=v;vel=quieto?0:v*.6}});
+for(const t of['pointerup','pointercancel'])visor.addEventListener(t,e=>{if(!pts.delete(e.pointerId))return;if(pellizco)soltarZoom();if(!pts.size)pellizco=false});
+// con dos dedos la página no se desplaza ni se amplía
+for(const t of['touchstart','touchmove'])visor.addEventListener(t,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+// pellizco en trackpad: Chrome y Firefox lo mandan como rueda + ctrl; Safari, como gesture*
+let fin=0;visor.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();escalar(Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*.01),e.clientX,e.clientY);marcar();clearTimeout(fin);fin=setTimeout(soltarZoom,160)},{passive:false});
+let esc=1;visor.addEventListener('gesturestart',e=>{e.preventDefault();esc=1});
+visor.addEventListener('gesturechange',e=>{e.preventDefault();if(pts.size)return;escalar(e.scale/esc,e.clientX,e.clientY);esc=e.scale});
+visor.addEventListener('gestureend',e=>{e.preventDefault();soltarZoom()});
+visor.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();meta=mod(Math.round(pos)+d,N)}});
+// carga de fotos: el producto a la vista va primero
+let est3='';
+function decir(){est.textContent=foto?'':tresD?est3:P.listos<N?`Cargando ${Math.round(P.listos*100/N)} %`:!P.im.some(Boolean)?'No se pudieron cargar las fotos. Recargá la página.':tocado?'':matchMedia('(pointer: coarse)').matches?'Arrastrá para girar, pellizcá para ampliar':'Arrastrá para girar'}
+// el giro viene en 4 tandas de 12 fotos: la primera ya deja girar, las otras lo suavizan
+const TANDA=[0,2,1,3],tandas={},tanda=(id,k)=>tandas[id+k]??=fetch(`${id}/giro_${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>l.map(s=>'data:image/jpeg;base64,'+s)).catch(e=>{delete tandas[id+k];throw e});
+async function cargar(p){if(p.pedido)return;p.pedido=true;for(let k=0;k<4;k++){let l=[];try{l=await tanda(p.id,k)}catch{p.pedido=false}
+ await Promise.all(Array.from({length:12},async(_,j)=>{if(l[j])try{const g=new Image();g.src=l[j];await g.decode();p.im[j*4+TANDA[k]]=g}catch{}p.listos++;if(p===P)decir()}));delete tandas[p.id+k]}}
+// modelo 3D: el mismo archivo que se sube a Shopify
+const glb=p=>linea(p).a+p.f+'.glb';
+let lib=null;
+function mostrar(){ // qué se ve en el panel: giro, foto o modelo 3D
+ const c=$('caja3d'),f=$('foto');c.replaceChildren();c.hidden=!tresD;f.hidden=!foto;visor.style.visibility=tresD||foto?'hidden':'';
+ $('amp').hidden=tresD||!!foto;$('modo').setAttribute('aria-pressed',tresD);$('modo').textContent=tresD?'Volver al giro':'Modelo 3D';ult='';
+ for(const b of $('tiras').children)if(b.dataset.k)b.setAttribute('aria-pressed',b.dataset.k===foto);else if(tresD||foto)b.setAttribute('aria-pressed',false);
+ if(foto){f.src=`fotos/${P.id}_${foto}.jpg`;f.alt=P.d+': '+P.fotos.find(x=>x[0]===foto)[1].toLowerCase()}
+ if(!tresD){decir();return}
+ est3='Cargando el modelo 3D';decir();
+ lib??=import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');
+ const p=P;lib.then(()=>{if(!tresD||p!==P)return;const m=document.createElement('model-viewer');
+  for(const[k,v]of Object.entries({src:'glb/'+glb(p),alt:'Modelo 3D: '+p.d,'camera-controls':'','touch-action':'pan-y','shadow-intensity':'1','environment-image':'neutral','tone-mapping':'commerce','interaction-prompt':'none','camera-orbit':'0deg 80deg 105%','min-camera-orbit':'auto auto 30%'}))m.setAttribute(k,v);
+  m.addEventListener('load',()=>{est3='';decir()});m.addEventListener('error',()=>{est3='No se pudo abrir el modelo 3D en este navegador.';decir()});c.replaceChildren(m)},()=>{lib=null;est3='No se pudo cargar el visor 3D.';decir()})}
+$('modo').addEventListener('click',()=>{tresD=!tresD;foto='';mostrar()});
+bz.addEventListener('click',()=>{zm=zm===1?2.2:1;marcar()});
+// descargas
+const crcT=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return~c>>>0};
+function zip(archivos){ // ZIP sin compresión: los GLB y JPG ya vienen comprimidos
+ const partes=[],dir=[];let pos=0;const h=new Date(),hora=h.getHours()<<11|h.getMinutes()<<5|h.getSeconds()>>1,dia=(h.getFullYear()-1980)<<9|(h.getMonth()+1)<<5|h.getDate();
+ for(const[nombre,b]of archivos){const n=new TextEncoder().encode(nombre),c=crc(b),cab=(central)=>{const a=new Uint8Array((central?46:30)+n.length),v=new DataView(a.buffer);let o=0;const u2=x=>{v.setUint16(o,x,true);o+=2},u4=x=>{v.setUint32(o,x,true);o+=4};
+  u4(central?0x02014b50:0x04034b50);if(central)u2(20);u2(20);u2(0x800);u2(0);u2(hora);u2(dia);u4(c);u4(b.length);u4(b.length);u2(n.length);u2(0);if(central){u2(0);u2(0);u2(0);u4(0);u4(pos)}a.set(n,o);return a};
+  const l=cab(false);dir.push(cab(true));partes.push(l,b);pos+=l.length+b.length}
+ const td=dir.reduce((s,d)=>s+d.length,0),f=new DataView(new ArrayBuffer(22));f.setUint32(0,0x06054b50,true);f.setUint16(8,dir.length,true);f.setUint16(10,dir.length,true);f.setUint32(12,td,true);f.setUint32(16,pos,true);
+ return new Blob([...partes,...dir,f.buffer],{type:'application/zip'})}
+const traer=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())};
+const canal=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve({save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}); // fuera de Claude: descarga del navegador
+const SIN='Desde acá no se puede descargar. Abrí esta página en claude.ai con la cuenta que la creó.';
+const FALLA={declined:'Descarga cancelada.',rate_limited:'Hay otra descarga esperando confirmación. Probá de nuevo en un momento.',host_unavailable:'Esta app no puede guardar archivos. Abrí la página en el navegador.'};
+async function bajar(b,aviso,nombre,armar){
+ clearTimeout(bajar.t);b.disabled=true;aviso.textContent='Preparando la descarga';
+ try{const d=await Promise.race([canal,new Promise(r=>setTimeout(r,15000,null))]);if(!d){aviso.textContent=SIN;return}
+  let data;try{data=await armar()}catch{aviso.textContent='No se pudo leer el archivo. Recargá la página y probá otra vez.';return}
+  await d.save({filename:nombre,data});aviso.textContent='Listo: '+nombre}
+ catch(e){aviso.textContent=FALLA[e?.code]||SIN}finally{b.disabled=false;clearTimeout(bajar.t);bajar.t=setTimeout(()=>aviso.textContent='',7000)}}
+const toast=$('toast');
+const bajarGlb=(b,p)=>bajar(b,toast,glb(p).replace('.glb','-3d.zip'),async()=>zip([[glb(p),await traer('glb/'+glb(p))]]));
+$('bajaglb').addEventListener('click',e=>bajarGlb(e.currentTarget,P));
+const bajarTodo=(b,l)=>{const ps=PROD.filter(p=>!l||p.l===l.id);return bajar(b,toast,l?l.a+'completo.zip':'capilatis-biblioteca-3d.zip',async()=>{const z=[];for(const L of LINEAS){const q=ps.filter(p=>p.l===L.id),c=l?'':L.id+'/';if(!q.length)continue;for(const p of q){z.push([c+'modelos-3d/'+glb(p),await traer('glb/'+glb(p))]);for(const[k]of p.fotos)z.push([`${c}fotos/${L.a}${p.f}-${k}.jpg`,await traer(`fotos/${p.id}_${k}.jpg`)])}z.push([`${c}fotos/${L.a}linea.jpg`,await traer(`fotos/${L.foto}.jpg`)])}return zip(z)})};
+// armado del menú, el catálogo y las fichas (los textos salen de LINEAS y PROD, escritos acá arriba)
+const card=p=>`<article class="card" data-p="${p.id}"><a href="#${p.id}"><img src="${p.id}/f_000.jpg" width="1200" height="1200" alt="${p.d}"></a><div class="t"><h3><a href="#${p.id}">${p.t}</a></h3><p class="gris">${p.c}</p></div><div class="p"><a class="bt n" href="#${p.id}" aria-label="Ver en 3D: ${p.d}">Ver en 3D</a><button data-glb="${p.id}" aria-label="Descargar 3D: ${p.d}">Descargar</button></div></article>`;
+const tic='<svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',de=l=>PROD.filter(p=>p.l===l.id),plural=(n,u,v)=>n+' '+(n===1?u:v);
+$('lineas').firstElementChild.innerHTML=LINEAS.map(l=>`<div><a class="ln" href="#${l.id}"><i style="--c:${l.c}"></i><span>${l.n}<small>${plural(de(l).length,'producto','productos')}</small></span></a><ul>${de(l).map(p=>`<li><a href="#${p.id}">${p.n}</a></li>`).join('')}</ul></div>`).join('');
+const abre=$('abre'),menu=v=>{$('lineas').hidden=!v;abre.setAttribute('aria-expanded',v)};
+abre.addEventListener('click',()=>menu($('lineas').hidden));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lineas').hidden){menu(false);abre.focus()}});
+document.addEventListener('click',e=>{if(!$('lineas').hidden&&(e.target.closest('#lineas a')||!e.target.closest('#lineas,#abre')))menu(false)});
+let L=null,tipo='';
+function catalogo(){
+ const base=PROD.filter(p=>!L||p.l===L.id),hay=TIPOS.filter(([k])=>base.some(p=>p.k===k));
+ $('filtros').innerHTML=[['','Todos'],...hay].map(([k,t])=>`<button data-tipo="${k}" aria-pressed="${k===tipo}">${t} <span>${k?base.filter(p=>p.k===k).length:base.length}</span></button>`).join('');
+ const ps=base.filter(p=>!tipo||p.k===tipo);$('cuenta').textContent=plural(ps.length,'producto','productos');
+ $('cat').innerHTML=LINEAS.map(l=>{const q=ps.filter(p=>p.l===l.id);return q.length?`<div class="grupo">${L?'':`<div class="top"><h3>${l.n}</h3><a href="#${l.id}">Ver la línea</a></div>`}<div class="grilla">${q.map(card).join('')}</div></div>`:''}).join('')}
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('[data-tipo]');if(!b)return;tipo=b.dataset.tipo;catalogo();$('filtros').querySelector(`[data-tipo="${tipo}"]`).focus({preventScroll:true})});
+function inicio(l){
+ L=l;tipo='';const ps=PROD.filter(p=>!l||p.l===l.id),h=l||LINEAS[LINEAS.length-1],nf=ps.reduce((s,p)=>s+p.fotos.length,0)+(l?1:LINEAS.length);
+ $('hfoto').src=`fotos/${h.foto}.jpg`;$('hfoto').alt=h.alt;$('heti').textContent=l?'Línea':'Nueva: línea '+h.n;$('htit').textContent=l?l.n:'Todos los productos, en 3D';
+ $('htxt').textContent=l?l.x:'Elegí una línea, girá cada envase, acercate a la etiqueta y descargá el archivo para sumarlo a la tienda.';
+ $('hlis').innerHTML=[...(l?[]:[LINEAS.length+' líneas cargadas']),ps.length+' modelos 3D para Shopify',nf+' fotos de 2400 píxeles'].map(t=>`<li>${tic}${t}</li>`).join('');
+ $('hact').innerHTML=l?`<button class="b" data-linea="${l.id}">Descargar la línea</button><a class="bt o" href="#productos">Todas las líneas</a>`:LINEAS.slice().reverse().map((q,i)=>`<a class="bt ${i?'o':'b'}" href="#${q.id}">${q.n}</a>`).join('');
+ $('escenas').innerHTML=ps.map(p=>{const[k,t]=p.fotos[1];return`<a class="escena" href="#${p.id}"><img src="fotos/${p.id}_${k}.jpg" width="2400" height="2400" loading="lazy" alt="${p.d}: ${t.toLowerCase()}"><span>${p.t}</span></a>`}).join('');
+ catalogo()}
+// con mouse: al pasar por la tarjeta, el producto gira
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!quieto)for(const z of[$('cat'),$('otros')]){
+ z.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('.p'))return;const i=c.querySelector('img'),p=c.dataset.p;
+  if(!c.im){c.im=Array.from({length:12},()=>new Image());c.im[0].src=i.src;c.im[0].ok=1;tanda(p,0).then(l=>l.forEach((s,k)=>{const g=c.im[k];if(k){g.src=s;g.decode().then(()=>g.ok=1,()=>{})}}),()=>{})}
+  const r=c.getBoundingClientRect(),g=c.im[mod(Math.round((e.clientX-r.left)/r.width*12)-6,12)];if(g.ok&&i.src!==g.src)i.src=g.src});
+ z.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c?.im&&!c.contains(e.relatedTarget))c.querySelector('img').src=c.im[0].src})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-foto],[data-glb],[data-todo],[data-linea]');
+ if(b){if(b.dataset.glb)bajarGlb(b,PROD.find(p=>p.id===b.dataset.glb));else if(b.dataset.foto)bajar(b,toast,`capilatis-${b.dataset.nombre}.jpg`,async()=>new Blob([await traer(`fotos/${b.dataset.foto}.jpg`)]));else bajarTodo(b,LINEAS.find(l=>l.id===b.dataset.linea))}
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();ruta()}});
+function abrir(p){
+ P=p;pos=0;meta=null;vel=0;z=zm=1;ox=oy=0;tresD=false;foto='';
+ $('migaN').textContent=p.n;$('migaL').textContent=linea(p).n;$('migaL').href='#'+p.l;$('nom').textContent=p.t;$('sub').textContent=p.c;$('desc').textContent=p.x;$('tienda').href=T+p.u;
+ $('chips').innerHTML=p.ch.map(c=>`<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>${c}</li>`).join('');
+ $('tec').innerHTML=[['Formato','GLB, dentro de un ZIP'],['Peso',p.mb],['Medidas',p.med],...(p.nota?[['Pendiente',p.nota]]:[])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ $('tiras').innerHTML=p.v.map(([t,f])=>`<button data-f="${f}" title="${t}" aria-label="${t}"><img src="${p.id}/v_${num(f)}.jpg" alt=""></button>`).join('')+p.fotos.filter(f=>f[0]!=='tienda').map(([k,t])=>`<button data-k="${k}" title="${t}" aria-label="Foto: ${t}" aria-pressed="false"><img src="fotos/${p.id}_${k}.jpg" alt=""></button>`).join('');
+ vistas=[...$('tiras').querySelectorAll('[data-f]')];
+ for(const b of $('tiras').children)b.addEventListener('click',()=>{tresD=false;foto=b.dataset.k||'';if(b.dataset.f){vel=0;meta=+b.dataset.f}mostrar()});
+ $('galeria').innerHTML=p.fotos.map(([k,t])=>`<figure><img src="fotos/${p.id}_${k}.jpg" width="2400" height="2400" loading="lazy" alt="${p.d}: ${t.toLowerCase()}"><figcaption><span>${t}</span><button data-foto="${p.id}_${k}" data-nombre="${linea(p).id}-${p.f}-${k}" aria-label="Descargar foto: ${t.toLowerCase()}">Descargar</button></figcaption></figure>`).join('');
+ $('otros').innerHTML=PROD.filter(q=>q!==p&&q.l===p.l).map(card).join('');
+ visor.setAttribute('aria-label','Girar: '+p.d);$('bajaglb').setAttribute('aria-label','Descargar modelo 3D: '+p.d);
+ marcar();cargar(p);mostrar()}
+function ruta(){
+ const h=location.hash.slice(1),p=PROD.find(p=>p.id===h),l=LINEAS.find(l=>l.id===h);
+ $('inicio-vista').hidden=!!p;$('ficha-vista').hidden=!p;
+ for(const a of $('lineas').querySelectorAll('a'))a.hash==='#'+h&&h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(p){abrir(p);scrollTo(0,0);return}
+ tresD=false;$('caja3d').replaceChildren();if(h!=='shopify'||!$('cat').children.length)inicio(l||null);
+ const s=h&&!l&&h!=='inicio'&&$(h);s?s.scrollIntoView():scrollTo(0,0)}
+addEventListener('hashchange',ruta);
+ruta();cuadro();
+}
+</script></body></html>
